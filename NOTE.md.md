@@ -6,10 +6,11 @@ cd src
 make build -j 4 wasm_simd_post_mvp=yes
 
 # Run on NodeJS
-# NOTE: emscripten's node (emsdk/node/12.18.1_64bit/bin/node) is old and doesn't seem to compatible with latest simd (cf. https://github.com/emscripten-core/emscripten/issues/11484)
+# NOTE: emscripten's node (emsdk/node/12.18.1_64bit/bin/node) is old and doesn't seem to compatible with latest simd (cf. https://github.com/emscripten-core/emscripten/issues/11484).
+#       So, I use locally installed node with this version.
 node -e 'console.log(`node: ${process.version}\nv8: ${process.versions.v8}`)'
-node: v12.18.1
-v8: 7.8.279.23-node.38
+node: v15.8.0
+v8: 8.6.395.17-node.23
 
 # Example benchmark
 node --experimental-wasm-{simd,threads} --experimental-repl-await --wasm-simd-post-mvp
@@ -96,9 +97,9 @@ node
 
 References
 
-- WASM SIMD Specification (https://github.com/webassembly/simd/blob/master/proposals/simd/SIMD.md)
-- WASM SIMD header (https://github.com/llvm/llvm-project/blob/main/clang/lib/Headers/wasm_simd128.h)
-- WASM SIMD builtin to experiment with "post-mvp" features (https://github.com/llvm/llvm-project/blob/main/clang/include/clang/Basic/BuiltinsWebAssembly.def)
-- Emscripten's x86 SIMD emulation by WASM SIMD (https://github.com/emscripten-core/emscripten/blob/master/system/include/compat/xmmintrin.h)
-- V8's WASM opcode list (https://github.com/v8/v8/blob/master/src/wasm/wasm-opcodes.h)
-- SpiderMonkey's WASM opcode list (https://github.com/mozilla/gecko-dev/blob/master/js/src/wasm/WasmConstants.h)
+- WASM SIMD Specification https://github.com/webassembly/simd/blob/master/proposals/simd/SIMD.md
+- WASM SIMD header https://github.com/llvm/llvm-project/blob/main/clang/lib/Headers/wasm_simd128.h
+- WASM SIMD builtin to experiment with "post-mvp" features https://github.com/llvm/llvm-project/blob/main/clang/include/clang/Basic/BuiltinsWebAssembly.def
+- Emscripten's x86 SIMD emulation by WASM SIMD https://github.com/emscripten-core/emscripten/blob/master/system/include/compat/xmmintrin.h)
+- V8's WASM opcode list (https://github.com/v8/v8/blob/master/src/wasm/wasm-opcodes.h
+- SpiderMonkey's WASM opcode list https://github.com/mozilla/gecko-dev/blob/master/js/src/wasm/WasmConstants.h
