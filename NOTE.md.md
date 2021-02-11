@@ -77,11 +77,10 @@ true
 Trigger match.yml action from REST API
 
 ```
-const { Octokit } = require("@octokit/core");
-
-const octokit = new Octokit({ auth: "<secret token>" });
-
-octokit.request('POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches', {
+node
+> const { Octokit } = require("@octokit/core");
+> const octokit = new Octokit({ auth: "<secret token>" });
+> octokit.request('POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches', {
   owner: 'hi-ogawa',
   repo: 'stockfish.wasm',
   workflow_id: 'match.yml',
