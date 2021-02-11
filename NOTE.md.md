@@ -101,5 +101,5 @@ References
 - WASM SIMD header https://github.com/llvm/llvm-project/blob/main/clang/lib/Headers/wasm_simd128.h
 - WASM SIMD builtin to experiment with "post-mvp" features https://github.com/llvm/llvm-project/blob/main/clang/include/clang/Basic/BuiltinsWebAssembly.def
 - Emscripten's x86 SIMD emulation by WASM SIMD https://github.com/emscripten-core/emscripten/blob/master/system/include/compat/xmmintrin.h)
-- V8's WASM opcode list (https://github.com/v8/v8/blob/master/src/wasm/wasm-opcodes.h
+- V8's WASM opcode list https://github.com/v8/v8/blob/master/src/wasm/wasm-opcodes.h
 - SpiderMonkey's WASM opcode list https://github.com/mozilla/gecko-dev/blob/master/js/src/wasm/WasmConstants.h
